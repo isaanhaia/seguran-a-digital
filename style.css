@@ -1,3 +1,4 @@
+
 /* CORES DO PROJETO */
 :root {
   --roxo: #9889a8;
@@ -23,7 +24,8 @@ body {
   line-height: 1.6;
 }
 
-button {
+button,
+input {
   font: inherit;
 }
 
@@ -57,7 +59,9 @@ button {
   box-shadow: 0 8px 20px rgba(53, 43, 64, 0.08);
 }
 
-h1, h2, p {
+h1,
+h2,
+p {
   overflow-wrap: break-word;
 }
 
@@ -91,6 +95,35 @@ h2 {
   margin: 20px 0;
 }
 
+/* CAMPO DO NOME */
+#tela-inicial label {
+  display: block;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+#nome-jogador {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  border: 2px solid var(--lilas);
+  border-radius: 10px;
+  background: white;
+  color: var(--texto);
+}
+
+#nome-jogador:focus {
+  outline: 3px solid var(--lilas-claro);
+  border-color: var(--destaque);
+}
+
+.mensagem-erro {
+  color: var(--vermelho);
+  font-weight: bold;
+  margin: 5px 0;
+}
+
 /* BOTÕES */
 .botao {
   border: none;
@@ -121,6 +154,11 @@ h2 {
 .alternativa:focus-visible {
   outline: 3px solid #352b40;
   outline-offset: 4px;
+}
+
+#botao-iniciar {
+  width: 100%;
+  margin-top: 15px;
 }
 
 .escondido {
@@ -169,7 +207,7 @@ h2 {
   font-size: 2.5rem;
 }
 
-/* INFORMAÇÕES E PROGRESSO */
+/* INFORMAÇÕES DO JOGO */
 .informacoes {
   display: flex;
   justify-content: space-between;
@@ -178,6 +216,23 @@ h2 {
   color: var(--destaque);
 }
 
+.dados-jogador {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--lilas-claro);
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 12px;
+}
+
+#creditos {
+  color: var(--verde);
+  font-size: 1.1rem;
+}
+
+/* BARRA DE PROGRESSO */
 .progresso {
   height: 12px;
   background: var(--lilas-claro);
@@ -349,6 +404,14 @@ h2 {
   width: 100%;
 }
 
+.resumo-final {
+  background: var(--lilas-claro);
+  border-radius: 14px;
+  padding: 15px;
+  margin: 20px 0;
+  font-weight: bold;
+}
+
 /* RODAPÉ */
 .rodape {
   background: var(--lilas-claro);
@@ -414,3 +477,5 @@ h2 {
     font-size: 1.35rem;
   }
 }
+
+

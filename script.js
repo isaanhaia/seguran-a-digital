@@ -1,53 +1,70 @@
+
 /* ==========================================
    GUARDIÕES DA INTERNET
-   Criadoras: Sofia Alixandrini e Isabela Mendes
+   Criadoras: Sofia Alixandrini e Isabela Mendes de Anhaia
    ========================================== */
 
 const $ = (seletor) => document.querySelector(seletor);
 
+// TELAS
 const telaInicial = $("#tela-inicial");
 const telaRotas = $("#tela-rotas");
 const telaJogo = $("#tela-jogo");
 const telaFinal = $("#tela-final");
 
+// BOTÕES
 const botaoIniciar = $("#botao-iniciar");
 const botaoContinuar = $("#botao-continuar");
 const botaoNovamente = $("#botao-novamente");
 const botaoEscolherRota = $("#botao-escolher-rota");
 
+// NOME E CRÉDITOS
+const campoNome = $("#nome-jogador");
+const erroNome = $("#erro-nome");
+const jogadorAtual = $("#jogador-atual");
+const creditosElemento = $("#creditos");
+
+// INFORMAÇÕES DO JOGO
 const nomeRota = $("#nome-rota");
 const contador = $("#contador");
 const barraProgresso = $("#barra-progresso");
 const casasTabuleiro = $("#casas-tabuleiro");
 
+// PERSONAGEM
 const emojiPersonagem = $("#emoji-personagem");
 const nomePersonagem = $("#nome-personagem");
 const falaPersonagem = $("#fala-personagem");
 
+// PERGUNTAS
 const perguntaElemento = $("#pergunta");
 const alternativasElemento = $("#alternativas");
 const feedback = $("#feedback");
 
+// TELA FINAL
 const emojiFinal = $("#emoji-final");
 const etiquetaFinal = $("#etiqueta-final");
 const tituloFinal = $("#titulo-final");
 const textoFinal = $("#texto-final");
+const resumoFinal = $("#resumo-final");
 
-/* ==========================================
-   PERGUNTAS E ALTERNATIVAS
-   ==========================================
+/*
+  REGRAS:
 
-   tipo: "atalho" = avança 3 casas
-   tipo: "normal" = avança 1 casa
-
-   trocaRota: true = muda para o outro caminho
-
-   Nos desafios Game Over:
-   correta: true = resposta segura
-   Qualquer outra resposta encerra o jogo.
+  1. Cada rota possui 10 perguntas diferentes.
+  2. Quatro desafios são Game Over em cada rota.
+  3. Nos Game Overs, somente a resposta correta permite continuar.
+  4. Nos outros desafios, todas as respostas permitem continuar.
+  5. A resposta marcada como atalho avança 3 casas.
+  6. As demais respostas avançam 1 casa.
+  7. Cada resposta válida rende 10 créditos.
+  8. Cada pergunta possui pelo menos uma opção que troca de rota.
 */
 
-const perguntas = [
+// ==========================================
+// PERGUNTAS DA TRILHA AURORA
+// ==========================================
+
+const perguntasAurora = [
   {
     personagem: "Senhor Senha",
     emoji: "🔐",
@@ -188,7 +205,7 @@ const perguntas = [
       {
         texto: "Conversar apenas dentro da plataforma e usar as ferramentas de bloqueio e denúncia quando necessário.",
         tipo: "atalho",
-        explicacao: "Ótima escolha! Permanecer na plataforma e conhecer seus recursos de proteção aumenta sua segurança."
+        explicacao: "Ótima escolha! Conhecer os recursos de proteção da plataforma aumenta sua segurança."
       },
       {
         texto: "Conversar com respeito e não aceitar pedidos que deixem você desconfortável.",
@@ -299,9 +316,270 @@ const perguntas = [
   }
 ];
 
-/* ==========================================
-   CONFIGURAÇÃO DAS ROTAS
-   ========================================== */
+// ==========================================
+// PERGUNTAS DA TRILHA OCEANO
+// ==========================================
+
+const perguntasOceano = [
+  {
+    personagem: "Alerta Azul",
+    emoji: "🌊",
+    fala: "Nem tudo que aparece na tela é confiável!",
+    pergunta: "Uma pessoa desconhecida entra em contato dizendo que precisa de seu endereço para enviar um presente. O que fazer?",
+    alternativas: [
+      {
+        texto: "Informar o endereço para receber o presente.",
+        correta: false,
+        explicacao: "Não compartilhe seu endereço com desconhecidos na internet."
+      },
+      {
+        texto: "Pedir que a pessoa envie o presente para outro endereço.",
+        correta: false,
+        explicacao: "Ainda não é seguro fornecer informações pessoais a desconhecidos."
+      },
+      {
+        texto: "Não fornecer os dados e conversar com um adulto de confiança.",
+        correta: true,
+        trocaRota: true,
+        explicacao: "Correto! Proteja suas informações e procure orientação de alguém de confiança."
+      }
+    ]
+  },
+
+  {
+    personagem: "Mestre Atualização",
+    emoji: "🔄",
+    fala: "Tecnologia segura também precisa de cuidados!",
+    pergunta: "Por que é importante manter o celular e os aplicativos atualizados?",
+    alternativas: [
+      {
+        texto: "Porque atualizações podem corrigir falhas e melhorar a segurança.",
+        tipo: "atalho",
+        trocaRota: true,
+        explicacao: "Excelente! Atualizações ajudam a proteger dispositivos e aplicativos."
+      },
+      {
+        texto: "Porque algumas atualizações melhoram o funcionamento dos aplicativos.",
+        tipo: "normal",
+        explicacao: "Isso mesmo! Atualizações também podem trazer melhorias."
+      },
+      {
+        texto: "Porque elas podem incluir novos recursos e correções.",
+        tipo: "normal",
+        explicacao: "Boa escolha! Atualizações podem melhorar a experiência de uso."
+      }
+    ]
+  },
+
+  {
+    personagem: "Robô Suspeito",
+    emoji: "🤖",
+    fala: "Atenção aos pedidos estranhos!",
+    pergunta: "Um perfil desconhecido pede o código de confirmação enviado ao seu celular. O que você deve fazer?",
+    alternativas: [
+      {
+        texto: "Enviar o código para ajudar a pessoa.",
+        correta: false,
+        explicacao: "Códigos de confirmação são pessoais e podem permitir o acesso à sua conta."
+      },
+      {
+        texto: "Publicar o código no grupo para perguntar se é confiável.",
+        correta: false,
+        explicacao: "Códigos de segurança nunca devem ser compartilhados."
+      },
+      {
+        texto: "Não compartilhar o código e bloquear ou denunciar o perfil suspeito.",
+        correta: true,
+        trocaRota: true,
+        explicacao: "Correto! Nunca compartilhe códigos de confirmação com outras pessoas."
+      }
+    ]
+  },
+
+  {
+    personagem: "Eco Digital",
+    emoji: "🌱",
+    fala: "Pense no impacto das suas ações!",
+    pergunta: "Você percebe que publicou um comentário ofensivo sem pensar. Qual é a atitude mais responsável?",
+    alternativas: [
+      {
+        texto: "Apagar ou corrigir o comentário e reconhecer o erro.",
+        tipo: "atalho",
+        trocaRota: true,
+        explicacao: "Ótima atitude! Reconhecer erros e corrigir publicações demonstra responsabilidade."
+      },
+      {
+        texto: "Conversar com a pessoa e pedir desculpas.",
+        tipo: "normal",
+        explicacao: "Boa escolha! Um pedido sincero de desculpas pode ajudar a reparar a situação."
+      },
+      {
+        texto: "Pensar melhor antes de fazer novos comentários.",
+        tipo: "normal",
+        explicacao: "Isso mesmo! Refletir antes de publicar ajuda a evitar conflitos."
+      }
+    ]
+  },
+
+  {
+    personagem: "Guarda-Download",
+    emoji: "📥",
+    fala: "Cuidado com arquivos desconhecidos!",
+    pergunta: "Você encontra um site desconhecido oferecendo um programa gratuito e pedindo para instalar um arquivo suspeito. O que fazer?",
+    alternativas: [
+      {
+        texto: "Baixar imediatamente porque é gratuito.",
+        correta: false,
+        explicacao: "Arquivos desconhecidos podem conter programas maliciosos."
+      },
+      {
+        texto: "Desativar a proteção do aparelho para permitir a instalação.",
+        correta: false,
+        explicacao: "Desativar proteções para instalar arquivos desconhecidos aumenta os riscos."
+      },
+      {
+        texto: "Não baixar e procurar o programa em uma loja ou página oficial.",
+        correta: true,
+        trocaRota: true,
+        explicacao: "Correto! Prefira fontes oficiais e confiáveis para baixar aplicativos."
+      }
+    ]
+  },
+
+  {
+    personagem: "Mestre do Tempo",
+    emoji: "⏰",
+    fala: "Equilíbrio também faz parte da saúde digital!",
+    pergunta: "Você percebe que está passando muito tempo conectado e deixando outras atividades de lado. O que pode fazer?",
+    alternativas: [
+      {
+        texto: "Organizar horários para usar a tecnologia e reservar tempo para outras atividades.",
+        tipo: "atalho",
+        trocaRota: true,
+        explicacao: "Excelente! Equilibrar o tempo de tela com outras atividades favorece o bem-estar."
+      },
+      {
+        texto: "Fazer pausas durante o uso de dispositivos.",
+        tipo: "normal",
+        explicacao: "Boa atitude! Pausas ajudam a descansar e mudar o foco."
+      },
+      {
+        texto: "Separar momentos para estudar, descansar e conversar com pessoas presencialmente.",
+        tipo: "normal",
+        explicacao: "Ótima escolha! Uma rotina equilibrada inclui diferentes atividades."
+      }
+    ]
+  },
+
+  {
+    personagem: "Protetor Wi-Fi",
+    emoji: "📶",
+    fala: "Nem toda conexão é segura!",
+    pergunta: "Você está em um local público e precisa acessar a internet. Qual cuidado é recomendado?",
+    alternativas: [
+      {
+        texto: "Evitar acessar informações sensíveis em redes públicas desconhecidas.",
+        tipo: "atalho",
+        trocaRota: true,
+        explicacao: "Muito bem! Redes públicas podem apresentar riscos à privacidade."
+      },
+      {
+        texto: "Conferir o nome correto da rede com o estabelecimento.",
+        tipo: "normal",
+        explicacao: "Boa atitude! Isso ajuda a evitar conexões com redes falsas."
+      },
+      {
+        texto: "Manter o compartilhamento de arquivos desativado quando não precisar dele.",
+        tipo: "normal",
+        explicacao: "Boa escolha! Desativar recursos desnecessários ajuda a proteger seu dispositivo."
+      }
+    ]
+  },
+
+  {
+    personagem: "Detetive dos Direitos",
+    emoji: "⚖️",
+    fala: "Seus direitos também existem no mundo digital!",
+    pergunta: "Alguém publicou uma foto sua sem autorização e você não se sente confortável. O que pode fazer?",
+    alternativas: [
+      {
+        texto: "Conversar com a pessoa e solicitar que retire a publicação.",
+        tipo: "normal",
+        explicacao: "Boa escolha! Conversar pode ajudar a resolver a situação."
+      },
+      {
+        texto: "Usar as ferramentas da plataforma para denunciar a publicação, se necessário.",
+        tipo: "atalho",
+        trocaRota: true,
+        explicacao: "Excelente! As ferramentas de denúncia podem ajudar a proteger sua privacidade."
+      },
+      {
+        texto: "Procurar um adulto de confiança para receber orientação.",
+        tipo: "normal",
+        explicacao: "Boa atitude! Você não precisa lidar com essa situação sozinho."
+      }
+    ]
+  },
+
+  {
+    personagem: "Caçador de Golpes",
+    emoji: "🚨",
+    fala: "Desconfie de mensagens que exigem pressa!",
+    pergunta: "Você recebe uma mensagem dizendo ser do banco e pedindo para clicar em um link urgente para evitar o bloqueio da conta. O que fazer?",
+    alternativas: [
+      {
+        texto: "Clicar no link e informar os dados solicitados.",
+        correta: false,
+        explicacao: "Links recebidos por mensagens podem levar a páginas falsas."
+      },
+      {
+        texto: "Responder com seus dados para confirmar sua identidade.",
+        correta: false,
+        explicacao: "Instituições não devem solicitar senhas e códigos por mensagens."
+      },
+      {
+        texto: "Ignorar o link e procurar o banco diretamente pelos canais oficiais.",
+        correta: true,
+        trocaRota: true,
+        explicacao: "Correto! Procure o banco por canais oficiais e não use links suspeitos."
+      }
+    ]
+  },
+
+  {
+    personagem: "Capitã Internet",
+    emoji: "🌐",
+    fala: "Última missão: mostre que você é um guardião!",
+    pergunta: "Qual atitude ajuda a construir um ambiente digital mais seguro e respeitoso para todos?",
+    alternativas: [
+      {
+        texto: "Respeitar opiniões, proteger informações pessoais e denunciar conteúdos prejudiciais.",
+        tipo: "atalho",
+        trocaRota: true,
+        explicacao: "Excelente! Cidadania digital envolve respeito, segurança e responsabilidade."
+      },
+      {
+        texto: "Pensar nas consequências antes de comentar ou compartilhar algo.",
+        tipo: "normal",
+        explicacao: "Boa escolha! Refletir antes de agir ajuda a evitar problemas."
+      },
+      {
+        texto: "Buscar informações confiáveis e respeitar as diferenças.",
+        tipo: "normal",
+        explicacao: "Muito bem! Informação e respeito são essenciais no ambiente digital."
+      }
+    ]
+  }
+];
+
+// ==========================================
+// CONFIGURAÇÃO DAS ROTAS
+// ==========================================
+
+const perguntas = {
+  aurora: perguntasAurora,
+  oceano: perguntasOceano
+};
 
 const rotas = {
   aurora: {
@@ -315,49 +593,66 @@ const rotas = {
   }
 };
 
-/* ==========================================
-   VARIÁVEIS DO JOGO
-   ========================================== */
+// RETORNAR AS PERGUNTAS DA ROTA ATUAL
+function perguntasDaRota() {
+  return perguntas[chaveRota];
+}
+
+// ==========================================
+// VARIÁVEIS DO JOGO
+// ==========================================
+
+let nomeDoJogador = "";
+let creditos = 0;
 
 let rotaAtual = null;
 let chaveRota = null;
+
 let posicao = 0;
 let perguntaAtual = 0;
+
 let respostaSelecionada = false;
 let jogoEncerrado = false;
 let temporizadorDerrota = null;
 
-/* ==========================================
-   TROCA DE TELAS
-   ========================================== */
-
+// MOSTRAR UMA TELA E ESCONDER AS OUTRAS
 function mostrarTela(tela) {
-  [
-    telaInicial,
-    telaRotas,
-    telaJogo,
-    telaFinal
-  ].forEach((elemento) => {
+  [telaInicial, telaRotas, telaJogo, telaFinal].forEach((elemento) => {
     elemento.classList.add("escondido");
   });
 
   tela.classList.remove("escondido");
 }
 
+// INÍCIO: VALIDAR O NOME
 botaoIniciar.addEventListener("click", () => {
+  nomeDoJogador = campoNome.value.trim();
+
+  if (nomeDoJogador === "") {
+    erroNome.textContent = "Digite seu nome antes de começar!";
+    campoNome.focus();
+    return;
+  }
+
+  erroNome.textContent = "";
   mostrarTela(telaRotas);
 });
 
-/* ==========================================
-   ESCOLHA DA ROTA INICIAL
-   ========================================== */
+// PERMITIR COMEÇAR COM ENTER
+campoNome.addEventListener("keydown", (evento) => {
+  if (evento.key === "Enter") {
+    botaoIniciar.click();
+  }
+});
 
+// ESCOLHA DA ROTA
 document.querySelectorAll(".rota").forEach((botao) => {
   botao.addEventListener("click", () => {
     iniciarJogo(botao.dataset.rota);
   });
 });
 
+// INICIAR OU REINICIAR O JOGO
 function iniciarJogo(chave) {
   if (!rotas[chave]) return;
 
@@ -371,22 +666,21 @@ function iniciarJogo(chave) {
 
   posicao = 0;
   perguntaAtual = 0;
+  creditos = 0;
+
   respostaSelecionada = false;
   jogoEncerrado = false;
 
+  jogadorAtual.textContent = nomeDoJogador;
+  creditosElemento.textContent = creditos;
   nomeRota.textContent = rotaAtual.nome;
 
   mostrarTela(telaJogo);
   carregarPergunta();
 }
 
-/* ==========================================
-   FUNÇÃO PARA TROCAR DE CAMINHO
-   ========================================== */
-
+// TROCAR ENTRE AS DUAS ROTAS
 function trocarDeRota() {
-  const rotaAnterior = rotaAtual.nome;
-
   if (chaveRota === "aurora") {
     chaveRota = "oceano";
   } else {
@@ -394,30 +688,25 @@ function trocarDeRota() {
   }
 
   rotaAtual = rotas[chaveRota];
-
   nomeRota.textContent = rotaAtual.nome;
 
-  return `\n🔀 MUDANÇA DE CAMINHO! Você saiu da ${rotaAnterior} e entrou na ${rotaAtual.nome}!`;
+  return `Você mudou de caminho! Agora está na ${rotaAtual.nome}. Seu progresso foi mantido.`;
 }
 
-/* ==========================================
-   TABULEIRO E PROGRESSO
-   ========================================== */
-
+// ATUALIZAR O TABULEIRO
 function atualizarTabuleiro() {
   casasTabuleiro.innerHTML = "";
 
-  for (let i = 0; i < perguntas.length; i++) {
+  for (let i = 0; i < perguntasDaRota().length; i++) {
     const casa = document.createElement("div");
-
     casa.className = "casa";
 
     if (i < posicao) {
       casa.classList.add("concluida");
       casa.textContent = "✓";
-    } else if (i === posicao && posicao < perguntas.length) {
+    } else if (i === posicao && posicao < perguntasDaRota().length) {
       casa.classList.add("atual");
-      casa.textContent = "🛡️";
+      casa.textContent = "■";
     } else {
       casa.textContent = String(i + 1);
     }
@@ -426,21 +715,18 @@ function atualizarTabuleiro() {
   }
 
   const porcentagem = Math.min(
-    (posicao / perguntas.length) * 100,
+    (posicao / perguntasDaRota().length) * 100,
     100
   );
 
   barraProgresso.style.width = `${porcentagem}%`;
 }
 
-/* ==========================================
-   CARREGAR PERGUNTA
-   ========================================== */
-
+// CARREGAR A PERGUNTA
 function carregarPergunta() {
   if (jogoEncerrado) return;
 
-  if (posicao >= perguntas.length) {
+  if (posicao >= perguntasDaRota().length) {
     finalizarVitoria();
     return;
   }
@@ -448,13 +734,10 @@ function carregarPergunta() {
   perguntaAtual = posicao;
   respostaSelecionada = false;
 
-  const dados = perguntas[perguntaAtual];
-
-  const ehGameOver =
-    rotaAtual.gameOvers.includes(perguntaAtual);
+  const dados = perguntasDaRota()[perguntaAtual];
 
   contador.textContent =
-    `Desafio ${perguntaAtual + 1} de ${perguntas.length}`;
+    `Desafio ${perguntaAtual + 1} de ${perguntasDaRota().length}`;
 
   emojiPersonagem.textContent = dados.emoji;
   nomePersonagem.textContent = dados.personagem;
@@ -484,46 +767,36 @@ function carregarPergunta() {
     alternativasElemento.appendChild(botao);
   });
 
-  console.info(
-    `Rota: ${chaveRota} | Pergunta: ${perguntaAtual + 1} | Game Over: ${ehGameOver}`
-  );
-
   atualizarTabuleiro();
 }
 
-/* ==========================================
-   RESPONDER PERGUNTA
-   ========================================== */
-
+// RESPONDER A PERGUNTA
 function responderPergunta(indice) {
   if (jogoEncerrado || respostaSelecionada) return;
 
-  const dados = perguntas[perguntaAtual];
-
-  const ehGameOver =
-    rotaAtual.gameOvers.includes(perguntaAtual);
-
+  const dados = perguntasDaRota()[perguntaAtual];
+  const ehGameOver = rotaAtual.gameOvers.includes(perguntaAtual);
   const resposta = dados.alternativas[indice];
 
   if (!resposta) return;
 
   respostaSelecionada = true;
 
-  const botoes =
-    alternativasElemento.querySelectorAll("button");
+  const botoes = alternativasElemento.querySelectorAll("button");
 
   botoes.forEach((botao) => {
     botao.disabled = true;
   });
 
-  /* DESAFIOS GAME OVER */
-
+  // DESAFIOS DE GAME OVER
   if (ehGameOver) {
-    const indiceCorreto =
-      dados.alternativas.findIndex((opcao) => opcao.correta);
+    const indiceCorreto = dados.alternativas.findIndex(
+      (opcao) => opcao.correta === true
+    );
 
     botoes[indiceCorreto]?.classList.add("correta");
 
+    // RESPOSTA ERRADA: GAME OVER
     if (indice !== indiceCorreto) {
       botoes[indice]?.classList.add("errada");
 
@@ -541,79 +814,85 @@ function responderPergunta(indice) {
       return;
     }
 
+    // RESPOSTA CORRETA
     botoes[indice]?.classList.add("correta");
 
-    feedback.textContent =
-      `✓ ${resposta.explicacao}\nVocê superou um desafio especial! Avançou uma casa.`;
+    ganharCreditos();
 
-    feedback.className = "feedback acerto";
+    let mensagem =
+      `✓ ${resposta.explicacao}\n` +
+      `Você superou um desafio especial! Avançou uma casa.\n` +
+      `💰 Você ganhou 10 créditos!`;
 
     posicao += 1;
 
-    // A resposta correta também troca o caminho.
+    // TROCA DE ROTA
     if (resposta.trocaRota) {
-      feedback.textContent += trocarDeRota();
+      mensagem += `\n🔀 ${trocarDeRota()}`;
     }
-  }
 
-  /* DESAFIOS NORMAIS */
+    feedback.textContent = mensagem;
+    feedback.className = "feedback acerto";
 
-  else {
+  } else {
+    // NOS OUTROS SEIS DESAFIOS, TODAS AS RESPOSTAS SÃO ACEITAS
     const ehAtalho = resposta.tipo === "atalho";
 
     botoes[indice]?.classList.add(
       ehAtalho ? "correta" : "boa-escolha"
     );
 
-    if (ehAtalho) {
-      feedback.textContent =
-        `⭐ ${resposta.explicacao}\nATALHO ENCONTRADO! Você avançou 3 casas (2 extras).`;
+    ganharCreditos();
 
-      feedback.className = "feedback acerto";
+    let mensagem = `✓ ${resposta.explicacao}\n💰 Você ganhou 10 créditos!`;
+
+    if (ehAtalho) {
+      mensagem +=
+        "\n🚀 ATALHO ENCONTRADO! Você avançou 3 casas (2 extras).";
 
       posicao += 3;
-
     } else {
-      feedback.textContent =
-        `✓ ${resposta.explicacao}\nBoa escolha! Você avançou uma casa.`;
-
-      feedback.className = "feedback acerto";
+      mensagem += "\nBoa escolha! Você avançou uma casa.";
 
       posicao += 1;
     }
 
-    // Algumas respostas também levam para a outra trilha.
+    // TROCA DE ROTA
     if (resposta.trocaRota) {
-      feedback.textContent += trocarDeRota();
+      mensagem += `\n🔀 ${trocarDeRota()}`;
     }
+
+    feedback.textContent = mensagem;
+    feedback.className = "feedback acerto";
   }
 
-  posicao = Math.min(posicao, perguntas.length);
+  // LIMITAR O AVANÇO AO FINAL DO TABULEIRO
+  posicao = Math.min(posicao, perguntasDaRota().length);
 
   atualizarTabuleiro();
 
   botaoContinuar.textContent =
-    posicao >= perguntas.length
+    posicao >= perguntasDaRota().length
       ? "Concluir missão 🏆"
       : "Continuar →";
 
   botaoContinuar.classList.remove("escondido");
 }
 
-/* ==========================================
-   CONTINUAR JOGO
-   ========================================== */
+// ADICIONAR CRÉDITOS
+function ganharCreditos() {
+  creditos += 10;
+  creditosElemento.textContent = creditos;
+}
 
+// BOTÃO CONTINUAR
 botaoContinuar.addEventListener("click", () => {
   if (jogoEncerrado) return;
 
   carregarPergunta();
 });
 
-/* ==========================================
-   FINALIZAR PARTIDA
-   ========================================== */
-
+// FINALIZAR COM GAME OVER
 function finalizarDerrota(mensagem) {
   jogoEncerrado = true;
 
@@ -622,32 +901,43 @@ function finalizarDerrota(mensagem) {
   tituloFinal.textContent = "Game Over!";
 
   textoFinal.textContent =
-    `${mensagem}\n\nSua missão foi interrompida. Tente novamente e aprenda a navegar com mais segurança!`;
+    `${nomeDoJogador}, sua missão foi interrompida.\n\n` +
+    `${mensagem}\n\n` +
+    "Tente novamente e aprenda a navegar com mais segurança!";
+
+  resumoFinal.textContent =
+    `💰 Total de créditos conquistados: ${creditos}`;
 
   mostrarTela(telaFinal);
 }
 
+// FINALIZAR COM VITÓRIA
 function finalizarVitoria() {
   jogoEncerrado = true;
 
   emojiFinal.textContent = "🏆";
   etiquetaFinal.textContent = "MISSÃO CONCLUÍDA";
-  tituloFinal.textContent = "Parabéns, Guardião!";
+  tituloFinal.textContent = `Parabéns, ${nomeDoJogador}!`;
 
   textoFinal.textContent =
-    `Você concluiu a aventura e mostrou que sabe agir com responsabilidade, respeito e segurança no mundo digital!`;
+    `Você concluiu sua aventura na ${rotaAtual.nome} ` +
+    "e mostrou que sabe agir com responsabilidade, respeito " +
+    "e segurança no mundo digital!";
+
+  resumoFinal.textContent =
+    `👤 Jogador: ${nomeDoJogador}\n\n` +
+    `💰 Créditos conquistados: ${creditos}\n\n` +
+    "🌟 Você é um Guardião da Internet!";
 
   mostrarTela(telaFinal);
 }
 
-/* ==========================================
-   BOTÕES DA TELA FINAL
-   ========================================== */
-
+// JOGAR NOVAMENTE
 botaoNovamente.addEventListener("click", () => {
   iniciarJogo(chaveRota);
 });
 
+// ESCOLHER OUTRA ROTA
 botaoEscolherRota.addEventListener("click", () => {
   if (temporizadorDerrota) {
     clearTimeout(temporizadorDerrota);
@@ -655,6 +945,5 @@ botaoEscolherRota.addEventListener("click", () => {
   }
 
   jogoEncerrado = false;
-
   mostrarTela(telaRotas);
 });
